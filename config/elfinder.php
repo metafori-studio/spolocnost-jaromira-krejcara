@@ -78,4 +78,17 @@ return [
 
     'options' => [],
 
+    // Enforced by elFinder on uploads, renames, and file creation.
+    'root_options' => [
+        'uploadDeny' => ['all'],
+        'uploadAllow' => [
+            'application/pdf', 'image/jpeg', 'image/png', 'image/gif',
+            'image/webp', 'image/avif', 'image/bmp', 'image/tiff',
+        ],
+        'uploadOrder' => ['deny', 'allow'],
+        'acceptedName' => '/^(?!\.)(?!.*\.(?:php[0-9]*|phtml|pht|phar|cgi|pl|py|rb|asp|aspx|jsp)(?:\.|$)).+\.(?:pdf|jpe?g|png|gif|webp|avif|bmp|tiff?)$/iD',
+        'acceptedDirname' => '/^[^.].*/',
+        'disabled' => ['extract'],
+    ],
+
 ];

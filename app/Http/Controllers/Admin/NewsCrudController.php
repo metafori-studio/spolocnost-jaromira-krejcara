@@ -13,6 +13,7 @@ use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
  */
 class NewsCrudController extends CrudController
 {
+    use \App\Http\Controllers\Admin\Concerns\ManagesImages;
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation { store as traitStore; }
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation { update as traitUpdate; }
@@ -68,7 +69,11 @@ class NewsCrudController extends CrudController
         CRUD::field('date')->type('date');
         $this->crud->addField([
             'name' => 'tags',
-            'type' => 'select2_multiple',
+            'type' => 'select_multiple',
+            'entity' => 'tags',
+            'model' => \App\Models\Tag::class,
+            'attribute' => 'title',
+            'pivot' => true,
             'allows_null' => false,
         ]);
         $this->crud->addField([
@@ -97,17 +102,13 @@ class NewsCrudController extends CrudController
 
     public function update() {
         $response = $this->traitUpdate();
-        $this->crud->entry
-            ->syncFromMediaLibraryRequest(request()->images)
-            ->toMediaCollection('images');
+        $this->saveImages($this->crud->entry, request());
         return $response;
     }
 
     public function store() {
         $response = $this->traitStore();
-        $this->crud->entry
-            ->syncFromMediaLibraryRequest(request()->images)
-            ->toMediaCollection('images');
+        $this->saveImages($this->crud->entry, request());
         return $response;
     }
 }

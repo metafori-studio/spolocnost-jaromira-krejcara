@@ -4,7 +4,7 @@ namespace Deployer;
 require 'recipe/laravel.php';
 require 'contrib/npm.php';
 
-set('bin/php', 'php7.4');
+set('bin/php', 'php8.5');
 
 // Project name
 set('application', 'spolocnost-jaromira-krejcara');
@@ -25,7 +25,7 @@ add('shared_dirs', [
 ]);
 
 // Writable dirs by web server 
-add('writable_dirs', []);
+add('writable_dirs', ['public/uploads']);
 set('allow_anonymous_stats', false);
 
 // Hosts

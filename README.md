@@ -63,3 +63,13 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Project setup (PHP 8.5)
+
+Install PHP 8.5 with the extensions required by Composer, including the PDO driver for the configured database and GD or Imagick for image conversions. Run `composer install`, configure `.env`, generate an application key for a new installation, and run `php artisan migrate`. Configure the public storage link with `php artisan storage:link` if it is not already present. Backpack's Basset assets need network access when they are first cached.
+
+The admin image fields use the open-source Spatie Media Library and retain existing `media` records and files. Editors can upload JPEG or PNG images, change their order, and mark existing images for removal when saving an entry. Back up the database and media storage before deploying the upgrade, and verify the admin and public pages against a copy of production data.
+
+Run the PHP test suite with `vendor/bin/phpunit`. It uses an in-memory SQLite database and requires the PDO SQLite extension.
+
+The elFinder file manager uses `public/uploads`. Keep this directory between deployments and ensure the web server can read and write it. The deployment configuration treats it as shared and writable.

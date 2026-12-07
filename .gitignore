@@ -4,7 +4,8 @@
 /public/js
 /public/css
 /public/fonts
-/public/uploads
+/public/uploads/*
+!/public/uploads/.gitignore
 /resources/fonts
 /storage/*.key
 /vendor
@@ -19,3 +20,7 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+
+# Backpack Basset runtime cache
+/storage/basset
+/public/basset

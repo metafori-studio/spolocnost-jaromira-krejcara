@@ -4,11 +4,9 @@ namespace App\Http\Requests;
 
 use App\Http\Requests\Request;
 use Illuminate\Foundation\Http\FormRequest;
-use Spatie\MediaLibraryPro\Rules\Concerns\ValidatesMedia;
 
 class ArticleRequest extends FormRequest
 {
-    use ValidatesMedia;
 
     /**
      * Determine if the user is authorized to make this request.
@@ -32,9 +30,12 @@ class ArticleRequest extends FormRequest
             'heading' => 'required',
             'title' => 'required',
             'content' => 'required',
-            'images' => $this
-                ->validateMultipleMedia()
-                ->mime(['image/jpeg', 'image/png'])
+            'new_images' => 'nullable|array',
+            'new_images.*' => 'file|mimes:jpeg,png',
+            'existing_media' => 'nullable|array',
+            'existing_media.*' => 'integer|distinct',
+            'removed_media' => 'nullable|array',
+            'removed_media.*' => 'integer|distinct'
         ];
     }
 
